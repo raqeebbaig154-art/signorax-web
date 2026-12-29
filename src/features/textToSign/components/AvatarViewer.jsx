@@ -1,27 +1,11 @@
-import { createIdle } from './joeIdle';
-import { createFace } from './joeFace';
-
-// right after Joe loads
-idle = createIdle(gltf.scene);
-face = createFace(gltf.scene);
-
-// in the animation loop, after mixer.update(delta)
-face?.update(delta);
-idle?.update(delta);
-
-// before the first word: then wait 300 ms before playing
-idle?.stop();
-// each time a word starts
-face?.sign(word);
-// after the last word
-face?.done();
-idle?.start();
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js'
 import { createProceduralAvatar } from './proceduralFallback.js'
 import { loadClip } from '../animation/clipLoader.js'
+import { createIdle } from './joeIdle.js'
+import { createFace } from './joeFace.js'
 import './AvatarViewer.css'
 
 /**
@@ -206,6 +190,8 @@ export default function AvatarViewer({
       t.isCrossfading = false
 
       if (!words || words.length === 0) {
+        t.idle?.start()
+        t.face?.done()
         if (onWordChangeRef.current) onWordChangeRef.current(-1, null)
         if (onProgressRef.current) onProgressRef.current(0)
         return
@@ -226,6 +212,8 @@ export default function AvatarViewer({
       }
 
       if (loaded.length === 0) {
+        t.idle?.start()
+        t.face?.done()
         t.isClipPlaying = false
         if (onWordChangeRef.current) onWordChangeRef.current(-1, null)
         if (onPlaybackCompleteRef.current) onPlaybackCompleteRef.current()
@@ -251,6 +239,8 @@ export default function AvatarViewer({
       firstAction.setLoop(THREE.LoopOnce, 1)
       firstAction.clampWhenFinished = true
       firstAction.play()
+      t.idle?.stop()
+      t.face?.sign(loaded[0].id)
       t.currentAction = firstAction
 
       if (onWordChangeRef.current) {
@@ -422,6 +412,9 @@ export default function AvatarViewer({
       t.bones = bonesMap
       t.resolvedBones = resolveRigBones(bonesMap)
       t.isFallback = isFallbackFlag
+      // Joe is still in his rest pose here, which createIdle needs
+      t.idle = isFallbackFlag ? null : createIdle(rootObj)
+      t.face = isFallbackFlag ? null : createFace(rootObj)
       scene.add(rootObj)
 
       // Initialize AnimationMixer for sign animation clips
@@ -525,7 +518,8 @@ export default function AvatarViewer({
       const elapsedTime = t.timer.getElapsed()
 
       // Update mixer if sign actions are playing
-      if (t.mixer) {
+      // (wait until the arms have left the idle pose before the clip moves)
+      if (t.mixer && !(t.isClipPlaying && t.idle?.busy())) {
         t.mixer.update(delta)
       }
 
@@ -569,6 +563,7 @@ export default function AvatarViewer({
             t.currentAction = nextAction
             t.sequenceIndex = nextIdx
             t.isCrossfading = false
+            t.face?.sign(nextItem.id)
 
             if (onWordChangeRef.current) {
               onWordChangeRef.current(nextIdx, nextItem)
@@ -594,6 +589,8 @@ export default function AvatarViewer({
 
             t.isClipPlaying = false
             t.currentAction = null
+            t.idle?.start()
+            t.face?.done()
             t.sequenceIndex = -1
 
             if (onProgressRef.current) onProgressRef.current(100)
@@ -669,6 +666,10 @@ export default function AvatarViewer({
           }
         }
       }
+
+      // Must run after the breathing code so the idle arm pose wins
+      t.face?.update(delta)
+      t.idle?.update(delta)
 
       controls.update()
       renderer.render(scene, camera)
@@ -808,6 +809,8 @@ export default function AvatarViewer({
       t.controls = null
       t.mixer = null
       t.avatarRoot = null
+      t.idle = null
+      t.face = null
       t.bones = null
       t.resolvedBones = null
     }
