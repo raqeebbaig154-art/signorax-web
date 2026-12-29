@@ -1,6 +1,6 @@
 // Warm up Module 2 in the background so the first Text to Sign is fast.
 const files = [
-  '/models/joe.glb',
+  '/models/Joe-Test.glb',
   '/animations/manifest.json',
   '/data/vocabulary.json',
   '/animations/Sign_hello.json',
