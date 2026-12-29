@@ -48,6 +48,8 @@ export function createIdle(joe) {
   return {
     start() { target = 1; },
     stop() { target = 0; },
+    // True while the arms are still moving back to rest.
+    busy() { return target === 0 && weight > 0; },
     // Call every frame with the seconds since the last frame.
     update(delta) {
       if (weight === 0 && target === 0) return; // signing: do not touch the bones
