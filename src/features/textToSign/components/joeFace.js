@@ -51,7 +51,7 @@ export function createFace(joe) {
     sign(word) {
       signing = true;
       showing = 0;
-      show(WORDS[word.toLowerCase()] ?? {});
+      show(WORDS[word.toLowerCase().replace(/[^a-z]/g, '')] ?? {});
     },
     // Call when the last word has finished.
     done() {
