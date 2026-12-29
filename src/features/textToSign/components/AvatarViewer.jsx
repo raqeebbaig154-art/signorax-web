@@ -1,3 +1,21 @@
+import { createIdle } from './joeIdle';
+import { createFace } from './joeFace';
+
+// right after Joe loads
+idle = createIdle(gltf.scene);
+face = createFace(gltf.scene);
+
+// in the animation loop, after mixer.update(delta)
+face?.update(delta);
+idle?.update(delta);
+
+// before the first word: then wait 300 ms before playing
+idle?.stop();
+// each time a word starts
+face?.sign(word);
+// after the last word
+face?.done();
+idle?.start();
 import { useEffect, useRef, useState, useCallback, useMemo } from 'react'
 import * as THREE from 'three'
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
