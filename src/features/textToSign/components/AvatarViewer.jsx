@@ -445,8 +445,7 @@ export default function AvatarViewer({
       }
     }
 
-    loader.load(
-      '/models/joe.glb',
+    loader.load( '/models/joe.glb?v=2',
       (gltf) => {
         const model = gltf.scene
         model.name = 'Joe_Avatar'
