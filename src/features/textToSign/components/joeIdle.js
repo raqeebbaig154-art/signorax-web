@@ -35,8 +35,13 @@ export function createIdle(joe) {
     aim(fore, hand, flip(POSE.fore));
     aim(hand, finger, flip(POSE.hand));
     const idle = bones.map((b) => b.quaternion.clone());
+    // Signs start and end with the arms down, so idle blends from there, not from the A-pose.
     bones.forEach((b, i) => b.quaternion.copy(rest[i]));
-    arms.push({ bones, rest, idle });
+    aim(upper, fore, flip([0.13, -1, 0.04]));
+    aim(fore, hand, flip([0.05, -1, 0.12]));
+    const neutral = bones.map((b) => b.quaternion.clone());
+    bones.forEach((b, i) => b.quaternion.copy(rest[i]));
+    arms.push({ bones, rest: neutral, idle });
   }
 
   let weight = 0;
