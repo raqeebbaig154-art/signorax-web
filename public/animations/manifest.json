@@ -111,10 +111,10 @@
    "duration": 3.867
   },
   "Sorry": {
-   "clip": "Sign_sorry",
-   "file": "Sign_sorry.json",
-   "duration": 4.867
-  },
+      "clip": "Sign_sorry",
+      "file": "Sign_sorry.json",
+      "duration": 3.5
+    },
   "Stand": {
    "clip": "Sign_stand",
    "file": "Sign_stand.json",
