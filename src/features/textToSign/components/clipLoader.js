@@ -63,14 +63,14 @@ const clipCache = new Map()
 
 // Arms-down pose. Every sign eases out of it and back into it.
 const NEUTRAL = {
-  'DEF-upper_arm.L': [-0.5977, -0.02277, 0.79887, -0.06359],
-  'DEF-forearm.L': [0.04919, -0.00233, 0.02692, 0.99842],
+  'DEF-upper_arm.L': [-0.59453, -0.0622, 0.79213, -0.12332],
+  'DEF-forearm.L': [0.06521, -0.00322, 0.0371, 0.99718],
   'DEF-hand.L': [0.1493, 0.00241, -0.01598, 0.98866],
-  'DEF-upper_arm.R': [0.5977, -0.02277, 0.79887, 0.06359],
-  'DEF-forearm.R': [0.04919, 0.00233, -0.02692, 0.99842],
+  'DEF-upper_arm.R': [0.59453, -0.0622, 0.79213, 0.12332],
+  'DEF-forearm.R': [0.06521, 0.00322, -0.0371, 0.99718],
   'DEF-hand.R': [0.1493, -0.00241, 0.01598, 0.98866],
 }
-const EASE_SECONDS = 0.35
+const EASE_SECONDS = 0.6
 
 function easeEnds(boneName, values, fps, duration) {
   const neutral = NEUTRAL[boneName]
