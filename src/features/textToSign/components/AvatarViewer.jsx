@@ -545,7 +545,7 @@ export default function AvatarViewer({
         // 2. Crossfade to next word 0.25 s before current word ends
         const hasNext = t.sequenceIndex + 1 < t.sequence.length
         if (hasNext) {
-          const crossfadeThreshold = Math.max(0, clipDuration - 0.25)
+          const crossfadeThreshold = Math.max(0, clipDuration - 0.6)
           if (actionTime >= crossfadeThreshold && !t.isCrossfading) {
             t.isCrossfading = true
             const nextIdx = t.sequenceIndex + 1
@@ -557,7 +557,7 @@ export default function AvatarViewer({
             nextAction.play()
 
             // Smooth 0.25s crossfade between words
-            t.currentAction.crossFadeTo(nextAction, 0.25, false)
+            t.currentAction.crossFadeTo(nextAction, 0.6, false)
 
             t.currentAction = nextAction
             t.sequenceIndex = nextIdx
