@@ -632,12 +632,15 @@ export default function AvatarViewer({
         if (spine) {
           applyBoneOffset(spine, breath * 0.005, sway * 0.003, 0)
         }
+        const signTracks = t.isClipPlaying ? t.currentAction?.getClip().tracks : null
+        const signMoves = (bone) =>
+          signTracks?.some((tr) => tr.name === `${bone.name}.quaternion`)
 
         // 3. Neck & Head: subtle natural gaze alignment with optional hero pointer follow
-        if (neck) {
+        if (neck && !signMoves(neck)) {
           applyBoneOffset(neck, -breath * 0.006, microSway * 0.005, 0)
         }
-        if (head) {
+        if (head && !signMoves(head)) {
           const pointerTurn = isHero ? pointer.x * 0.14 : 0
           applyBoneOffset(
             head,
