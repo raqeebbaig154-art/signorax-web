@@ -133,7 +133,7 @@
   "Water": {
    "clip": "Sign_water",
    "file": "Sign_water.json",
-   "duration": 5.233
+   "duration": 3.633
   },
   "What": {
    "clip": "Sign_what",
